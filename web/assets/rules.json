@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "classification": "illustrative",
+  "approved": false,
+  "seconds_per_tmu": 0.036,
+  "reach_threshold_cm": 30,
+  "reach": {
+    "above": {"id": "REACH-GT30", "band": "> 30 cm", "tmu": 18},
+    "at_or_below": {"id": "REACH-LE30", "band": "≤ 30 cm", "tmu": 12}
+  }
+}

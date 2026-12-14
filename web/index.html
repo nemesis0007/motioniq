@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171316">
+<title>MotionIQ | Work measurement</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="brand"><strong><span class="mark" aria-hidden="true"></span> MOTIONIQ</strong><span>TEAM NUMENORS / TE AI CUP 2027</span></header>
+<nav aria-label="Dashboard"><button data-page="workstation" aria-current="page">Workstation</button><button data-page="videos">Videos</button><button data-page="review">Engineer review</button><button data-page="layout">Layout comparison</button><button data-page="evidence">Evidence</button></nav>
+<main>
+<section id="workstation">
+<h1>Wheel removal study</h1>
+<p class="lead">Real camera footage · 25 seconds · Assembly101</p>
+<div class="study">
+<div class="panel player"><label class="switch"><input id="overlay" type="checkbox" checked> Show hand and arm tracking</label>
+<video id="replay" controls playsinline preload="metadata" src="/assets/assembly101-wheel-play-by-play.webm" aria-label="Wheel removal replay with hand tracking and an updating wheel count"></video>
+<div class="live"><div class="summary"><span>Loose wheels</span><strong id="live-count">2</strong></div><div class="left"><span>Left hand</span><strong id="live-left">Positions toy</strong></div><div class="right"><span>Right hand</span><strong id="live-right">Positions toy</strong></div></div>
+<div class="chapters" aria-label="Jump to chapter"><button data-seek="0">00s · Set down</button><button data-seek="7">07s · First wheel</button><button data-seek="17">17s · Second wheel</button><button data-seek="21">21s · Reposition</button></div>
+<p class="note">Action labels and wheel counts were reviewed by eye. Hand and arm overlays were generated with MediaPipe.</p>
+<p class="note">Footage by <a href="https://assembly-101.github.io/">Assembly101</a>, Sener et al., CVPR 2022. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Cropped and annotated.</p></div>
+<aside class="panel results"><h2>Study results</h2>
+<div class="tabs" aria-label="Study results"><button data-result="conclusion" aria-pressed="true">Conclusion</button><button data-result="activity" aria-pressed="false">Hand activity</button><button data-result="setup" aria-pressed="false">Setup changes</button></div>
+<div id="conclusion" class="result"><div class="figures"><div><span>Loose wheels</span><strong>2 → 4</strong></div><div><span>Wheels removed</span><strong>2</strong></div></div><p>The right hand removes and transfers wheels while the left mainly steadies the body. Both hands help position and turn the toy.</p><p class="note">Fastener count and PMTS basic time remain unmeasured.</p></div>
+<div id="activity" class="result" hidden><p><strong>7 right-hand phases</strong> and <strong>6 clear left-hand phases</strong>.</p><div id="phases"></div><details><summary>Model tracking coverage</summary><div id="coverage"></div></details></div>
+<div id="setup" class="result" hidden><p>Two loose wheels were on the bench at the start and four at the end. The operator turns the toy upright around 20–22 seconds and reaches for the tabletop tool near the end.</p><p class="note">The camera stays fixed. The simulated layout comparison below tests a separate bin-placement scenario.</p><button data-go="layout">Compare bin layouts</button></div></aside>
+</div>
+</section>
+<section id="videos" hidden><h1>Videos</h1><div class="study"><div class="panel"><h2>Connector sample</h2><video controls playsinline preload="metadata" src="/assets/connector-sample.webm" aria-label="Simulated connector assembly"></video><p class="note">Simulated connector assembly.</p><button data-go="workstation">Open real wheel study</button></div><div class="panel"><h2>Review your clip</h2><label for="upload">Choose local footage</label><input id="upload" class="upload" type="file" accept="video/*"><video id="upload-player" controls playsinline hidden aria-label="Uploaded footage preview"></video><p class="note">Playback and annotations stay in your browser. Automatic tracking of new footage is available in the local Python prototype.</p><button data-go="review">Open annotation editor</button></div></div></section>
+<section id="review" hidden><h1>Engineer review</h1><div class="study"><div class="panel"><h2>Record a motion</h2><p id="review-source">Source: Assembly101 wheel study</p><form id="annotation"><label>Hand<select name="hand"><option>Left</option><option>Right</option></select></label><label>Action<input name="action" required maxlength="120" placeholder="e.g. braces body"></label><div class="figures"><label>Start (s)<input name="start" type="number" min="0" step=".1" required></label><label>End (s)<input name="end" type="number" min="0" step=".1" required></label></div><label>Evidence or review note<input name="note" maxlength="500" placeholder="e.g. wheel set down at 9.7 s"></label><button class="primary">Add motion</button><p role="status" id="review-status"></p></form></div><div class="panel"><h2>Review notes</h2><div id="notes"></div><p class="note">Basic cycle time is pending when conditions or timing rules are unresolved.</p></div></div></section>
+<section id="layout" hidden><h1>Compare bin layouts</h1><p class="lead">Simulated connector assembly · illustrative PMTS rules · reach element only</p><div class="study"><div class="panel"><h2>Candidate layout</h2><div class="chapters"><button data-distance="40">40 cm</button><button data-distance="35">35 cm</button><button data-distance="25">25 cm</button></div><label for="distance">Candidate reach <output id="reach-label">40 cm</output></label><input id="distance" type="range" min="15" max="75" value="40"><svg viewBox="0 0 580 155" role="img" aria-label="Housing fixture and movable terminal bin"><rect x="15" y="45" width="120" height="70" rx="13" fill="#522d3b"/><text x="30" y="84">Fixture</text><path id="reach-line" stroke="#e8aaa0" stroke-dasharray="7 4" d="M136 81H350"/><g id="bin" transform="translate(350,0)"><rect y="45" width="105" height="70" rx="13" fill="#533742"/><text x="16" y="84">Bin</text></g></svg></div><div class="panel"><h2>Estimated reach time</h2><div class="figures"><div><span>Baseline (40 cm)</span><strong id="baseline">0.648 s</strong></div><div><span>Candidate</span><strong id="candidate">0.648 s</strong></div></div><p id="layout-rule" role="status"></p><p class="note">This is a rule demonstration for one motion element. Workstation cycle time is outside this comparison.</p></div></div></section>
+<section id="evidence" hidden><h1>Evidence</h1><div class="panel"><p>Download the demonstration record, observed wheel changes, model coverage and your session annotations.</p><button id="export" class="primary">Download evidence JSON</button></div></section>
+</main>
+</body>
+</html>

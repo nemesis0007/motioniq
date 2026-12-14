@@ -1,0 +1,16 @@
+{
+  "phases": [
+    {"start": 0, "end": 3, "right": "Positions toy", "left": "Positions toy", "left_role": "Handling"},
+    {"start": 3, "end": 7, "right": "Twists at the first wheel mount", "left": "Braces the toy body", "left_role": "Support"},
+    {"start": 7, "end": 10, "right": "Carries wheel to the bench", "left": "Grip partly obscured", "left_role": "Unclear"},
+    {"start": 10, "end": 17, "right": "Works at the second wheel mount", "left": "Holds the body steady", "left_role": "Support"},
+    {"start": 17, "end": 20, "right": "Transfers second wheel to bench", "left": "Holds the body steady", "left_role": "Support"},
+    {"start": 20, "end": 22, "right": "Turns toy upright", "left": "Helps turn the toy", "left_role": "Handling"},
+    {"start": 22, "end": 25, "right": "Reaches for the tool", "left": "Holds the toy in place", "left_role": "Support"}
+  ],
+  "counts": [
+    {"start": 0, "wheels": 2},
+    {"start": 9.7, "wheels": 3},
+    {"start": 19.7, "wheels": 4}
+  ]
+}

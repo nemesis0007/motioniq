@@ -1,0 +1,12 @@
+{
+  "id": "connector-sim-001",
+  "duration_s": 2.4,
+  "baseline_cm": 40,
+  "motions": [
+    {"id":"M01","hand":"Left","action":"Hold housing","start":0.0,"end":2.4,"conditions":{},"evidence":"S1–S4 · Left hand holds housing in the fixed fixture.","source":"Sample annotation","status":"Confirmed"},
+    {"id":"M02","hand":"Right","action":"Reach","start":0.0,"end":0.55,"conditions":{"distance_cm":40,"bin_position":"40 cm from reach origin"},"evidence":"S1 · Right hand moves from the fixture to the terminal bin.","source":"Sample annotation","status":"Confirmed"},
+    {"id":"M03","hand":"Right","action":"Grasp","start":0.55,"end":0.85,"conditions":{},"evidence":"S2 · Right hand picks up one terminal.","source":"Sample annotation","status":"Confirmed"},
+    {"id":"M04","hand":"Right","action":"Align","start":0.85,"end":1.65,"conditions":{},"evidence":"S3 · Right hand orients the terminal at the housing slot.","source":"Sample annotation","status":"Confirmed"},
+    {"id":"M05","hand":"Right","action":"Insert","start":1.65,"end":2.4,"conditions":{},"evidence":"S4 · Right hand seats the terminal in the housing. Force is unknown.","source":"Sample annotation","status":"Needs input"}
+  ]
+}

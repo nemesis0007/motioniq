@@ -1,0 +1,18 @@
+{
+  "frames": 375,
+  "fps": 15.0,
+  "duration_s": 25.0,
+  "both_hands_frames": 298,
+  "hand_frames": {
+    "Left": 349,
+    "Right": 316
+  },
+  "forearm_frames": {
+    "Left": 206,
+    "Right": 212
+  },
+  "wrist_travel_px": {
+    "Left": 807,
+    "Right": 1995
+  }
+}
